@@ -208,7 +208,7 @@ fn main() -> Result<()> {
     env_logger::builder().filter_level(log_level).init();
 
     // Initialize system info for memory monitoring (only for this process, not all processes)
-    let mut sys = System::new();
+    let mut sys = System::new()?;
     let initial_mem = get_memory_usage_bytes(&mut sys);
     log::info!("Initial memory usage: {}", format_memory(initial_mem));
 
