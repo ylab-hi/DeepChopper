@@ -107,7 +107,7 @@ opt-level = 3
 [dependencies]
 thiserror = "2.0"
 anyhow = "1.0"
-walkdir = { version = "2.5" }
+walkdir = { version = "3.1" }
 rayon = { version = "1.12" }
 numpy = "0.28.0"
 pyo3 = { version = "0.28.3", features = [
