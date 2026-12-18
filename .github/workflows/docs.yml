@@ -15,6 +15,12 @@ on:
 permissions:
   contents: write
 
+# Serialize workflows so concurrent pushes cannot race on the shared
+# gh-pages branch (a losing mike push is rejected as non-fast-forward).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   # Job 1: Build and check docs on PRs
   check:
