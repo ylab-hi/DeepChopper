@@ -1,2 +1,6 @@
 [toolchain]
-channel = "stable"
+# Pinned because rustc 1.101.0 crashes while compiling numpy 0.28.0 on Windows:
+# https://github.com/rust-lang/rust/issues/164207
+# Go back to "stable" once a stable release contains the fix (expected in 1.103.0):
+# https://github.com/rust-lang/rust/pull/166975
+channel = "1.100.1"
